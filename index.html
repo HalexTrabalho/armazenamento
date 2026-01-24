@@ -1,87 +1,370 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escala Verdadeira do Armazenamento de Dados</title>
+    <title>A Era do Vidro e a Escala dos Dados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Substituindo Font Awesome por Bootstrap Icons conforme solicitado -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 1200px; margin: 0 auto; padding: 20px; background: linear-gradient(to bottom, #0f0f23, #1a1a3a); color: #e0e0ff; }
-        h1 { text-align: center; color: #fff; text-shadow: 0 0 10px #00bfff; }
-        h2 { color: #00bfff; border-bottom: 2px solid #00bfff; padding-bottom: 10px; }
-        .secao { margin: 30px 0; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 15px; backdrop-filter: blur(10px); }
-        .imagem { width: 100%; max-width: 400px; height: 250px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 20px rgba(0,191,255,0.5); margin: 20px auto; display: block; }
-        .cubo { font-size: 2em; text-align: center; animation: glow 2s infinite alternate; }
-        @keyframes glow { from { text-shadow: 0 0 10px #00ff00; } to { text-shadow: 0 0 30px #00ffff; } }
-        @media (max-width: 768px) { .secao { padding: 15px; } .imagem { max-width: 100%; height: 200px; } }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+        }
+
+        .glass-highlight {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid #38bdf8;
+            color: #38bdf8;
+        }
     </style>
 </head>
-<body>
-    <h1>🧊 Escala Verdadeira do Armazenamento de Dados</h1>
-    <p style="text-align: center; font-size: 1.1em;">De 1 byte a 1 yottabyte: uma jornada visual em cubos 3D, como no vídeo original.</p>
+<body class="min-h-screen">
 
-    <div class="secao">
-        <h2>1 Byte</h2>
-        <p>Tudo começa com isso. Um byte, oito bits, só o suficiente para armazenar uma única letra como “A”. No nosso mundo, esse minúsculo cubo tem apenas 1 cm de largura.</p>
-        <img src="https://images.unsplash.com/photo-1639418604600-5f52d4e9bd66?w=400" alt="Cubo pequeno representando 1 byte" class="imagem">
-        <div class="cubo">🧊 1 cm</div>
-    </div>
+    <!-- Header / Hero Section -->
+    <header class="relative pt-20 pb-16 px-6 text-center overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 opacity-20">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <path fill="#38bdf8" d="M44.7,-76.4C58.3,-69.2,70.1,-57.4,77.6,-43.3C85.2,-29.2,88.5,-12.7,86.6,3.1C84.7,18.8,77.5,33.9,67.7,46.2C57.9,58.5,45.5,68,31.7,73.5C17.9,79,-2.4,80.5,-21.2,77C-39.9,73.5,-57.1,65.1,-69.1,51.8C-81.1,38.5,-87.9,20.3,-88.4,2.2C-88.9,-15.9,-83.1,-33.9,-72,-48.5C-60.9,-63.1,-44.5,-74.3,-28.5,-79.3C-12.5,-84.3,3.1,-83.1,19.1,-81.1C35.1,-79.1,51.5,-76.3,44.7,-76.4Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+        
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">
+            <span class="gradient-text">A Escala dos Dados & O Futuro no Vidro</span>
+        </h1>
+        <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10">
+            De 1 Byte a 1 Yottabyte: Entenda o tamanho do desafio digital e por que a Microsoft e startups apostam no vidro para salvar nossa memória.
+        </p>
+        
+        <div class="inline-block glass p-4 animate-float">
+            <i class="bi bi-cpu text-4xl text-sky-400"></i>
+            <span class="mx-4 text-2xl">→</span>
+            <i class="bi bi-gem text-4xl text-purple-400"></i>
+        </div>
+    </header>
 
-    <div class="secao">
-        <h2>1 Kilobyte (KB)</h2>
-        <p>Aproximadamente mil desses cubos em uma grade 10x10x10. Tecnicamente 1.024 bytes. Jogos como Space Invaders rodavam com 8 KB nos anos 80. Um tweet curto.</p>
-        <img src="https://images.pexels.com/photos/1630973/pexels-photo-1630973.jpeg?w=400" alt="Grade de cubos para kilobyte" class="imagem">
-        <div class="cubo">🧊🧊🧊 10 cm</div>
-    </div>
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 space-y-24 pb-20">
 
-    <div class="secao">
-        <h2>1 Megabyte (MB)</h2>
-        <p>Tamanho de um disquete de 3,5 polegadas. Em 1970, custava US$ 10 mil. Um cubo de 1 metro com um milhão de bytes.</p>
-        <img src="https://images.unsplash.com/photo-1558494949-ef0d38d3f58d?w=400" alt="Disquete antigo e cubo MB" class="imagem">
-        <div class="cubo">🧊🧊🧊🧊🧊 1 m</div>
-    </div>
+        <!-- NOVA SEÇÃO: A Escala dos Dados (Conteúdo do Arquivo Enviado) -->
+        <section id="escala" class="space-y-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-sky-400">A Escala Verdadeira dos Dados</h2>
+                <p class="text-slate-400 max-w-3xl mx-auto">
+                    Tudo começa com um único byte. Para entender por que precisamos de armazenamento em vidro, primeiro precisamos visualizar o tamanho do problema.
+                </p>
+            </div>
 
-    <div class="secao">
-        <h2>1 Gigabyte (GB)</h2>
-        <p>Mil fotos HD ou um filme Full HD. Em 2000, o maior HD era de 75 GB. Parecia enorme!</p>
-        <img src="https://images.pexels.com/photos/60597/diskette-disk-computer-storage-60597.jpeg?w=400" alt="HD antigo para GB" class="imagem">
-        <div class="cubo">🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊 10 m</div>
-    </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1 Byte -->
+                <div class="glass p-6 card-hover group">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="bi bi-file-binary text-3xl text-slate-400 group-hover:text-sky-400 transition-colors"></i>
+                        <span class="text-xs font-mono text-slate-500">1 cm</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1 Byte</h3>
+                    <p class="text-sm text-slate-300">Tudo começa com isso. Um byte, oito bits, só o suficiente para armazenar uma única letra como "A".</p>
+                </div>
 
-    <div class="secao">
-        <h2>1 Terabyte (TB)</h2>
-        <p>Seu celular tem isso no bolso. 110 m de altura: mais alto que a Estátua da Liberdade. Mais que todos os PCs dos anos 80 juntos!</p>
-        <img src="https://images.unsplash.com/photo-1558494949-88fe357a31a4?w=400" alt="Cubo gigante TB comparado a estátua" class="imagem">
-        <div class="cubo">🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊🧊 110 m</div>
-    </div>
+                <!-- 1 KB -->
+                <div class="glass p-6 card-hover group">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="bi bi-file-earmark-text text-3xl text-slate-400 group-hover:text-sky-400 transition-colors"></i>
+                        <span class="text-xs font-mono text-slate-500">10 cm</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1 Kilobyte (KB)</h3>
+                    <p class="text-sm text-slate-300">Aproximadamente mil cubos. Jogos como Space Invaders rodavam com 8 KB. Um tweet curto.</p>
+                </div>
 
-    <div class="secao">
-        <h2>1 Petabyte (PB)</h2>
-        <p>500 milhões de páginas de texto. Pilha de papel até quase a Lua (50 mil km). Cubo de mais de 1 km de lado.</p>
-        <img src="https://images.pexels.com/photos/394372/pexels-photo-394372.jpeg?w=400" alt="Data center para PB" class="imagem">
-        <div class="cubo">🌌 1+ km</div>
-    </div>
+                <!-- 1 MB -->
+                <div class="glass p-6 card-hover group">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="bi bi-floppy text-3xl text-slate-400 group-hover:text-sky-400 transition-colors"></i>
+                        <span class="text-xs font-mono text-slate-500">1 m</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1 Megabyte (MB)</h3>
+                    <p class="text-sm text-slate-300">Tamanho de um disquete de 3,5". Em 1970, custava US$ 10 mil. Um cubo de 1 metro.</p>
+                </div>
 
-    <div class="secao">
-        <h2>1 Exabyte (EB)</h2>
-        <p>Geramos 13 EB por dia! Todos os filmes já feitos, 150 vezes/dia. Cubo de 11 km: engole bairros inteiros.</p>
-        <img src="https://images.unsplash.com/photo-1555063724-9a589aaa4cbd?w=400" alt="Nuvem de dados para EB" class="imagem">
-        <div class="cubo">🌌🌌🌌 11 km</div>
-    </div>
+                <!-- 1 GB -->
+                <div class="glass p-6 card-hover group">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="bi bi-film text-3xl text-slate-400 group-hover:text-sky-400 transition-colors"></i>
+                        <span class="text-xs font-mono text-slate-500">10 m</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1 Gigabyte (GB)</h3>
+                    <p class="text-sm text-slate-300">Mil fotos HD ou um filme. Em 2000, o maior HD era de 75 GB e parecia enorme.</p>
+                </div>
 
-    <div class="secao">
-        <h2>1 Zettabyte (ZB)</h2>
-        <p>Em 2025, quase 181 ZB criados. Cubo de 100 km de lado.</p>
-        <img src="https://images.pexels.com/photos/355948/pexels-photo-355948.jpeg?w=400" alt="Servidores massivos ZB" class="imagem">
-        <div class="cubo">🌌🌌🌌🌌🌌 100 km</div>
-    </div>
+                <!-- 1 TB -->
+                <div class="glass p-6 card-hover group">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="bi bi-phone text-3xl text-slate-400 group-hover:text-sky-400 transition-colors"></i>
+                        <span class="text-xs font-mono text-slate-500">110 m</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1 Terabyte (TB)</h3>
+                    <p class="text-sm text-slate-300">Seu celular hoje. Um cubo mais alto que a Estátua da Liberdade. Mais que todos os PCs dos anos 80 juntos.</p>
+                </div>
 
-    <div class="secao">
-        <h2>1 Yottabyte (YB)</h2>
-        <p>Maior unidade nomeável. Levaria mil anos de produção global para 1 YB. Cubo de 1.000 km: limite da compreensão humana.</p>
-        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400" alt="Terra vista do espaço para YB escala" class="imagem">
-        <div class="cubo">🌌🌌🌌🌌🌌🌌 1.000 km</div>
-    </div>
+                <!-- 1 PB -->
+                <div class="glass p-6 card-hover group">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="bi bi-building text-3xl text-slate-400 group-hover:text-sky-400 transition-colors"></i>
+                        <span class="text-xs font-mono text-slate-500">1+ km</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1 Petabyte (PB)</h3>
+                    <p class="text-sm text-slate-300">500 milhões de páginas de texto. Uma pilha de papel até quase a Lua. Cubo de mais de 1 km.</p>
+                </div>
 
-    <p style="text-align: center; font-style: italic; font-size: 1.2em;">E tudo começa com um único byte. Esta é a verdadeira escala dos dados. [attached_file:1]</p>
+                <!-- 1 EB -->
+                <div class="glass p-6 card-hover group">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="bi bi-cloud-fill text-3xl text-slate-400 group-hover:text-sky-400 transition-colors"></i>
+                        <span class="text-xs font-mono text-slate-500">11 km</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1 Exabyte (EB)</h3>
+                    <p class="text-sm text-slate-300">Geramos 13 EB por dia! Um cubo de 11 km que engole bairros inteiros.</p>
+                </div>
+
+                <!-- 1 ZB -->
+                <div class="glass p-6 card-hover group">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="bi bi-server text-3xl text-slate-400 group-hover:text-sky-400 transition-colors"></i>
+                        <span class="text-xs font-mono text-slate-500">100 km</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">1 Zettabyte (ZB)</h3>
+                    <p class="text-sm text-slate-300">Em 2025, quase 181 ZB criados. Um cubo gigantesco de 100 km de lado.</p>
+                </div>
+
+                <!-- 1 YB -->
+                <div class="glass glass-highlight p-6 card-hover group col-span-1 md:col-span-2 lg:col-span-3">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="bi bi-globe-americas text-4xl text-sky-400 group-hover:text-purple-400 transition-colors"></i>
+                        <span class="text-sm font-mono text-sky-300">1.000 km</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-sky-300">1 Yottabyte (YB)</h3>
+                    <p class="text-slate-200">Maior unidade nomeável. Levaria mil anos de produção global para atingir. Um cubo de 1.000 km: o limite da compreensão humana.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: O Problema (Transição para o tema do Vídeo) -->
+        <section id="problema" class="glass p-8 md:p-12 relative overflow-hidden">
+            <div class="md:flex items-center gap-12">
+                <div class="md:w-1/2 space-y-6">
+                    <h2 class="text-3xl font-bold text-sky-400">Onde guardar tudo isso?</h2>
+                    <p class="text-slate-300 leading-relaxed">
+                        Com essa quantidade massiva de dados, temos um problema grave. <strong>60% a 80%</strong> de tudo isso são "dados frios" (arquivos legais, históricos, backups) que quase nunca são acessados, mas precisam existir para sempre.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="bi bi-exclamation-triangle-fill mt-1 text-red-400"></i>
+                            <span><strong>Fragilidade:</strong> HDDs duram poucos anos; fitas magnéticas degradam.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="bi bi-recycle mt-1 text-green-400"></i>
+                            <span><strong>Ciclo Infinito:</strong> Dados precisam ser copiados para novas mídias constantemente.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="bi bi-lightning-charge-fill mt-1 text-yellow-400"></i>
+                            <span><strong>Custo:</strong> Data centers gastam energia apenas para sustentar o passado.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 mt-8 md:mt-0">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 glass card-hover text-center">
+                            <span class="block text-4xl font-bold text-red-500 mb-2">5-10</span>
+                            <span class="text-sm text-slate-400">Anos de vida (HDD)</span>
+                        </div>
+                        <div class="p-6 glass card-hover text-center">
+                            <span class="block text-4xl font-bold text-sky-400 mb-2">∞</span>
+                            <span class="text-sm text-slate-400">Duração no Vidro</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: A Solução Vidro 5D -->
+        <section id="tecnologia" class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4">A Solução: Vidro 5D</h2>
+                <p class="text-slate-400">Para lidar com exabytes de dados históricos, a solução não é eletrônica. É física.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass p-8 card-hover space-y-4">
+                    <div class="w-12 h-12 bg-sky-500/20 rounded-lg flex items-center justify-center text-sky-400 mb-4">
+                        <i class="bi bi-box-seam text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">O Voxel</h3>
+                    <p class="text-sm text-slate-400">Diferente do pixel (2D), o voxel é um ponto tridimensional gravado dentro do vidro com lasers de femtossegundo.</p>
+                </div>
+
+                <div class="glass p-8 card-hover space-y-4">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center text-purple-400 mb-4">
+                        <i class="bi bi-layers-half text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">5 Dimensões</h3>
+                    <p class="text-sm text-slate-400">Além de X, Y e Z, cada voxel carrega <strong>orientação</strong> e <strong>intensidade óptica</strong>, multiplicando a densidade.</p>
+                </div>
+
+                <div class="glass p-8 card-hover space-y-4">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center text-emerald-400 mb-4">
+                        <i class="bi bi-shield-check text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">Imortalidade</h3>
+                    <p class="text-sm text-slate-400">Resiste a calor extremo, radiação e água. O dado vira estrutura física do material.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparativo Interativo -->
+        <section class="glass p-8">
+            <h2 class="text-2xl font-bold mb-8 text-center">A Corrida pelo Vidro</h2>
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button onclick="showTab('startup')" id="btn-startup" class="px-6 py-2 rounded-full glass tab-active transition-all hover:bg-white/10">Startup Britânica</button>
+                <button onclick="showTab('microsoft')" id="btn-microsoft" class="px-6 py-2 rounded-full glass transition-all hover:bg-white/10">Microsoft (Project Silica)</button>
+            </div>
+
+            <div id="tab-startup" class="space-y-6">
+                <div class="p-6 bg-sky-500/10 rounded-xl border border-sky-500/20">
+                    <h4 class="font-bold text-sky-400 mb-2 flex items-center gap-2"><i class="bi bi-disc"></i> Estratégia: Venda de Mídia</h4>
+                    <p class="text-slate-300">Focada em criar discos de sílica fundida do tamanho de um CD que podem armazenar centenas de terabytes para venda direta a empresas.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="text-center p-4 glass rounded-lg">
+                        <span class="block text-xs uppercase text-slate-500">Ponto Forte</span>
+                        <span class="font-bold">Independência</span>
+                    </div>
+                    <div class="text-center p-4 glass rounded-lg">
+                        <span class="block text-xs uppercase text-slate-500">Status</span>
+                        <span class="font-bold">Pilotos em 2 anos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-microsoft" class="hidden space-y-6">
+                <div class="p-6 bg-purple-500/10 rounded-xl border border-purple-500/20">
+                    <h4 class="font-bold text-purple-400 mb-2 flex items-center gap-2"><i class="bi bi-cloud-arrow-up"></i> Estratégia: Sistema e Nuvem</h4>
+                    <p class="text-slate-300">Aposta em bibliotecas automatizadas com robôs. O vidro fica parado e a complexidade está no leitor óptico integrado ao Azure.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="text-center p-4 glass rounded-lg">
+                        <span class="block text-xs uppercase text-slate-500">Ponto Forte</span>
+                        <span class="font-bold">Escala Industrial</span>
+                    </div>
+                    <div class="text-center p-4 glass rounded-lg">
+                        <span class="block text-xs uppercase text-slate-500">Status</span>
+                        <span class="font-bold">Pesquisa Avançada</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / Conclusão -->
+        <section class="text-center space-y-8">
+            <div class="glass p-12 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-purple-500/20 blur-3xl rounded-full"></div>
+                <h2 class="text-3xl font-bold mb-6">Quem controla a memória do mundo?</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto mb-8">
+                    Não é apenas uma questão técnica, é poder. Quem decidir o que será gravado no vidro estará decidindo o que a humanidade lembrará daqui a 10.000 anos.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-4">
+                    <div class="p-4 glass rounded-lg flex items-center gap-4 justify-center">
+                        <i class="bi bi-clock-history text-sky-400 text-xl"></i>
+                        <span class="text-sm">Previsibilidade de longo prazo</span>
+                    </div>
+                    <div class="p-4 glass rounded-lg flex items-center gap-4 justify-center">
+                        <i class="bi bi-tree text-emerald-400 text-xl"></i>
+                        <span class="text-sm">Consumo zero de energia em repouso</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-10 text-center text-slate-500 border-t border-slate-800">
+        <p>&copy; 2026 - Exploração Tecnológica: Vidro de Sílica Fundida & Escala de Dados</p>
+    </footer>
+
+    <script>
+        function showTab(tab) {
+            // Hide all tabs
+            document.getElementById('tab-startup').classList.add('hidden');
+            document.getElementById('tab-microsoft').classList.add('hidden');
+            
+            // Remove active style from buttons
+            document.getElementById('btn-startup').classList.remove('tab-active');
+            document.getElementById('btn-microsoft').classList.remove('tab-active');
+
+            // Show selected tab
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+            document.getElementById('btn-' + tab).classList.add('tab-active');
+        }
+
+        // Simple scroll reveal effect
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                if (sectionTop < window.innerHeight * 0.8) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize sections with hidden state for fade-in
+        document.querySelectorAll('section').forEach(s => {
+            s.style.opacity = '0';
+            s.style.transform = 'translateY(20px)';
+            s.style.transition = 'all 0.6s ease-out';
+        });
+
+        // Trigger first view
+        window.dispatchEvent(new Event('scroll'));
+    </script>
 </body>
 </html>
